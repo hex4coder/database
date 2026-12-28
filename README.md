@@ -10,8 +10,12 @@ Docker Compose stack untuk pengembangan lokal. Semua data disimpan di folder hos
 ├── .env.example          -> salin ke .env sebelum menjalankan (cp .env.example .env)
 ├── .gitignore
 ├── README.md
-├── postgres/data/        -> data PostgreSQL (/var/lib/postgresql/data)
-├── mariadb/data/         -> data MariaDB (/var/lib/mysql)
+├── postgres/
+│   ├── data/             -> data PostgreSQL (/var/lib/postgresql/data)
+│   └── init/             -> SQL inisialisasi (dijalankan saat data kosong pertama kali)
+├── mariadb/
+│   ├── data/             -> data MariaDB (/var/lib/mysql)
+│   └── init/             -> SQL inisialisasi (dijalankan saat data kosong pertama kali)
 └── dbeaver/
     ├── data/             -> workspace CloudBeaver (/opt/cloudbeaver/workspace)
     ├── initial-data.conf -> admin awal CloudBeaver (cbadmin / Cbadmin1)
@@ -30,6 +34,21 @@ Docker Compose stack untuk pengembangan lokal. Semua data disimpan di folder hos
 Koneksi **PostgreSQL (Local)** dan **MariaDB (Local)** sudah ditambahkan otomatis di DBeaver saat pertama kali dijalankan (file `dbeaver/initial-data-sources.conf` disalin ke workspace saat startup) dan sudah terverifikasi bisa mengeksekusi query. Jika workspace dihapus sampai kosong, selesaikan wizard setup pertama di browser (atau panggil `query { configureServer(configuration: { serverName: "DBeaver Local", adminName: "cbadmin", adminPassword: "Cbadmin1", anonymousAccessEnabled: true }) }` pada `/api/gql`).
 
 Jika ingin menambah koneksi manual, gunakan host `postgres` / `mariadb` (bukan `localhost`) karena container berada di network yang sama.
+
+## Database tambahan
+
+Selain database bawaan (`postgres_db` dan `mariadb_db`), tersedia juga **`app_db`** di PostgreSQL dan MariaDB. Skrip di `postgres/init/01-app-db.sql` dan `mariadb/init/01-app-db.sql` berjalan otomatis saat inisialisasi pertama (jika folder data kosong); `dbuser` juga diberi akses penuh ke `app_db` di MariaDB.
+
+Untuk membuat database baru lain setelah stack berjalan, bisa lewat SQL editor di DBeaver, misalnya:
+
+```sql
+-- PostgreSQL
+CREATE DATABASE nama_database;
+
+-- MariaDB
+CREATE DATABASE nama_database;
+GRANT ALL PRIVILEGES ON nama_database.* TO 'dbuser'@'%';
+```
 
 > Catatan: DBeaver Desktop tidak menyediakan image Docker resmi; yang dipakai di sini adalah **CloudBeaver** (versi web resmi dari DBeaver) yang berfungsi sebagai GUI manajemen database.
 
