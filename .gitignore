@@ -1,0 +1,10 @@
+# Credentials / environment
+.env
+
+# Persistent database & workspace data
+postgres/data/*
+!postgres/data/.gitkeep
+mariadb/data/*
+!mariadb/data/.gitkeep
+dbeaver/data/*
+!dbeaver/data/.gitkeep
