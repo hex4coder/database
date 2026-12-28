@@ -7,26 +7,29 @@ Docker Compose stack untuk pengembangan lokal. Semua data disimpan di folder hos
 ```
 ~/projects/database/
 ├── docker-compose.yml
-├── .env.example      -> salin ke .env sebelum menjalankan (cp .env.example .env)
+├── .env.example          -> salin ke .env sebelum menjalankan (cp .env.example .env)
 ├── .gitignore
 ├── README.md
-├── postgres/data/   -> data PostgreSQL (/var/lib/postgresql/data)
-├── mariadb/data/    -> data MariaDB (/var/lib/mysql)
+├── postgres/data/        -> data PostgreSQL (/var/lib/postgresql/data)
+├── mariadb/data/         -> data MariaDB (/var/lib/mysql)
 └── dbeaver/
-    ├── data/        -> workspace CloudBeaver (/opt/cloudbeaver/workspace)
-    └── initial-data-sources.conf  -> koneksi awal yang otomatis dibuat
+    ├── data/             -> workspace CloudBeaver (/opt/cloudbeaver/workspace)
+    ├── initial-data.conf -> admin awal CloudBeaver (cbadmin / Cbadmin1)
+    └── initial-data-sources.conf -> koneksi awal PostgreSQL & MariaDB
 ```
 
 ## Akses
 
 | Layanan | URL / Host | Port | User | Password | Database |
 |---|---|---|---|---|---|
-| DBeaver (CloudBeaver, web UI) | http://localhost:8978 | 8978 | (login admin opsional) | - | - |
+| DBeaver (CloudBeaver, web UI) | http://localhost:8978 | 8978 | `cbadmin` | `Cbadmin1` | - |
 | PostgreSQL | localhost / `postgres` (dalam jaringan `dbnet`) | 5432 | `postgres` | `postgres` | `postgres_db` |
 | MariaDB | localhost / `mariadb` (dalam jaringan `dbnet`) | 3306 | `dbuser` | `dbpass` | `mariadb_db` |
 | MariaDB root | localhost | 3306 | `root` | `rootpass` | - |
 
-Koneksi **PostgreSQL (Local)** dan **MariaDB (Local)** sudah ditambahkan otomatis di DBeaver saat pertama kali dijalankan (file `dbeaver/initial-data-sources.conf` disalin ke workspace saat startup). Jika belum muncul, tambahkan manual dengan host `postgres` / `mariadb` (bukan `localhost`) karena container berada di network yang sama.
+Koneksi **PostgreSQL (Local)** dan **MariaDB (Local)** sudah ditambahkan otomatis di DBeaver saat pertama kali dijalankan (file `dbeaver/initial-data-sources.conf` disalin ke workspace saat startup) dan sudah terverifikasi bisa mengeksekusi query. Jika workspace dihapus sampai kosong, selesaikan wizard setup pertama di browser (atau panggil `query { configureServer(configuration: { serverName: "DBeaver Local", adminName: "cbadmin", adminPassword: "Cbadmin1", anonymousAccessEnabled: true }) }` pada `/api/gql`).
+
+Jika ingin menambah koneksi manual, gunakan host `postgres` / `mariadb` (bukan `localhost`) karena container berada di network yang sama.
 
 > Catatan: DBeaver Desktop tidak menyediakan image Docker resmi; yang dipakai di sini adalah **CloudBeaver** (versi web resmi dari DBeaver) yang berfungsi sebagai GUI manajemen database.
 

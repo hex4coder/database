@@ -53,6 +53,7 @@ services:
     volumes:
       - ./dbeaver/data:/opt/cloudbeaver/workspace
       - ./dbeaver/initial-data-sources.conf:/opt/cloudbeaver/conf/initial-data-sources.conf:ro
+      - ./dbeaver/initial-data.conf:/opt/cloudbeaver/conf/initial-data.conf:ro
     depends_on:
       postgres:
         condition: service_healthy
